@@ -6,18 +6,26 @@ const User = require('../models/User');
 async function registerUser(full_name, email, password, phone) {
     const hashedPassword = await bcrypt.hash(password, 10);
 
+    const normalizedEmail = email
+        ? email.toLowerCase().trim()
+        : null;
+
     return User.createUser(
         full_name,
-        email.toLowerCase().trim(),
+        normalizedEmail,
         hashedPassword,
         phone
     );
 }
 
-// ورود کاربر
-async function loginUser(email, password) {
-    const user = await User.findUserByEmail(
-        email.toLowerCase().trim()
+// ورود کاربر با ایمیل یا شماره تلفن
+async function loginUser(identifier, password) {
+    const normalizedIdentifier = identifier.trim();
+
+    const user = await User.findUserByEmailOrPhone(
+        normalizedIdentifier.includes('@')
+            ? normalizedIdentifier.toLowerCase()
+            : normalizedIdentifier
     );
 
     if (!user) {

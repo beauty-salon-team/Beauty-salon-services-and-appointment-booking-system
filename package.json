@@ -1,5 +1,6 @@
 {
   "dependencies": {
+    "jalaali-js": "^2.0.1",
     "pg": "^8.23.1"
   }
 }

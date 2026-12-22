@@ -2,11 +2,10 @@
 function validateRegister(req, res, next) {
     const { full_name, email, password } = req.body;
 
-    if (!full_name || 
-        !email || !password) {
+    if (!full_name || !password) {
         return res.status(400).json({
             success: false,
-            message: 'نام کامل، ایمیل و رمز عبور الزامی هستند.'
+            message: 'نام کامل و رمز عبور الزامی هستند.'
         });
     }
 
@@ -22,9 +21,9 @@ function validateRegister(req, res, next) {
 
 // اعتبارسنجی اطلاعات ورود
 function validateLogin(req, res, next) {
-    const { email, password } = req.body;
+    const { identifier, password } = req.body;
 
-    if (!email || !password) {
+    if (!identifier || !password) {
         return res.status(400).json({
             success: false,
             message: 'ایمیل و رمز عبور الزامی هستند.'

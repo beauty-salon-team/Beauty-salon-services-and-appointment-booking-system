@@ -7,11 +7,12 @@ const {
 async function registerController(req, res) {
     try {
         const { full_name, email, password, phone } = req.body;
+        console.log('REGISTER DATA:', req.body);
 
-        if (!full_name || !email || !password) {
+        if (!full_name || !password || (!email && !phone)) {
             return res.status(400).json({
                 success: false,
-                message: 'نام کامل، ایمیل و رمز عبور الزامی هستند.'
+                message: 'نام کامل، رمز عبور و حداقل یکی از ایمیل یا شماره تلفن الزامی هستند.'
             });
         }
 
@@ -41,35 +42,35 @@ async function registerController(req, res) {
         if (error.code === '23505') {
             return res.status(409).json({
                 success: false,
-                message: 'این ایمیل قبلاً ثبت شده است.'
+                message: 'این ایمیل یا شماره تلفن قبلاً ثبت شده است.'
             });
         }
 
         res.status(500).json({
             success: false,
-            message: 'خطا در ثبت‌نام.'
+            message: error.message
         });
     }
 }
 
-// ورود کاربر
+// ورود با ایمیل یا شماره تلفن
 async function loginController(req, res) {
     try {
-        const { email, password } = req.body;
+        const { identifier, password } = req.body;
 
-        if (!email || !password) {
+        if (!identifier || !password) {
             return res.status(400).json({
                 success: false,
-                message: 'ایمیل و رمز عبور الزامی هستند.'
+                message: 'ایمیل یا شماره تلفن و رمز عبور الزامی هستند.'
             });
         }
 
-        const result = await loginUser(email, password);
+        const result = await loginUser(identifier, password);
 
         if (!result) {
             return res.status(401).json({
                 success: false,
-                message: 'ایمیل یا رمز عبور اشتباه است.'
+                message: 'ایمیل، شماره تلفن یا رمز عبور اشتباه است.'
             });
         }
 

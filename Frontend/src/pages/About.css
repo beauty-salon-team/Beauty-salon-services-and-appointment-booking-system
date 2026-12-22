@@ -1,0 +1,148 @@
+.about-page {
+    min-height: 100vh;
+    padding: 45px 8% 0;
+    background: #f8f5ed;
+  }
+  
+  .about-header {
+    text-align: center;
+    margin: 35px 0 60px;
+  }
+  
+  .about-header span {
+    color: #a98a57;
+    font-family: Georgia, serif;
+    font-size: 12px;
+    letter-spacing: 4px;
+  }
+  
+  .about-header h1 {
+    margin: 18px 0;
+    color: #514638;
+    font-size: 36px;
+    font-weight: 600;
+  }
+  
+  .about-header p {
+    color: #8d8170;
+    font-size: 14px;
+  }
+  
+  .about-content {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 55px;
+    align-items: center;
+    margin-bottom: 65px;
+  }
+  
+  .about-decoration {
+    background: #e8ebdf;
+    border-radius: 4px;
+    padding: 55px 45px;
+    border-right: 4px solid #929b75;
+  }
+  
+  .about-decoration span {
+    color: #a98a57;
+    font-family: Georgia, serif;
+    letter-spacing: 4px;
+    font-size: 13px;
+  }
+  
+  .about-decoration h2 {
+    color: #596347;
+    font-size: 30px;
+    margin: 22px 0;
+  }
+  
+  .about-line {
+    width: 65px;
+    height: 2px;
+    background: #b69a68;
+    margin-bottom: 25px;
+  }
+  
+  .about-decoration p {
+    color: #716f5d;
+    font-size: 14px;
+    line-height: 2.5;
+  }
+  
+  .about-features {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  
+  .about-feature {
+    background: #fffdf8;
+    border: 1px solid #e9dfcc;
+    padding: 22px 25px;
+    border-radius: 5px;
+    transition: 0.3s;
+  }
+  
+  .about-feature:hover {
+    transform: translateX(-5px);
+    border-color: #a3a889;
+  }
+  
+  .about-feature span {
+    color: #929b75;
+    font-size: 25px;
+  }
+  
+  .about-feature h3 {
+    color: #514638;
+    font-size: 17px;
+    margin: 8px 0;
+  }
+  
+  .about-feature p {
+    color: #8d8170;
+    font-size: 13px;
+    line-height: 2;
+  }
+  
+  .about-footer {
+    text-align: center;
+    background: #929b75;
+    color: #fffdf8;
+    padding: 45px 20px;
+    margin: 0 -9.5%;
+  }
+  
+  .about-footer h2 {
+    font-size: 25px;
+    margin-bottom: 15px;
+  }
+  
+  .about-footer p {
+    font-size: 13px;
+    line-height: 2;
+    color: #f4f1e7;
+  }
+  
+  @media (max-width: 768px) {
+    .about-content {
+      grid-template-columns: 1fr;
+      gap: 30px;
+    }
+  
+    .about-decoration {
+      padding: 35px 25px;
+    }
+  
+    .about-decoration h2 {
+      font-size: 24px;
+    }
+  
+    .about-header h1 {
+      font-size: 27px;
+    }
+  
+    .about-footer {
+      margin: 0 -9.5%;
+    }
+  }
