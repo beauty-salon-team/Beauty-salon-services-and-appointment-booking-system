@@ -1,48 +1,105 @@
-# 💅 سیستم خدمات و رزرو نوبت سالن زیبایی (Beauty Salon Booking System)
+💅 سیستم خدمات و رزرو نوبت سالن زیبایی ELEGANCE
 
-پروژه درس **مهندسی نرم‌افزار** - ترم1405
+Beauty Salon Services and Appointment Booking System
 
-## 📖 معرفی پروژه
-این سیستم یک پلتفرم آنلاین برای مدیریت و رزرو نوبت در یک سالن زیبایی است. این پروژه به گونه‌ای طراحی شده تا مشتریان بتوانند به راحتی خدمات سالن را مشاهده کرده و در زمان‌های خالی نوبت رزرو کنند. همچنین مدیریت سالن می‌تواند نوبت‌ها و خدمات را از طریق پنل ادمین مدیریت کند.
+پروژه درس مهندسی نرم‌افزار – ترم ۱۴۰۵
 
-## 🎯 چشم‌انداز و اهداف
-- **مشتریان:** مشاهده لیست خدمات، بررسی قیمت‌ها و زمان‌بندی، و رزرو آنلاین نوبت.
-- **مدیر سالن (ادمین):** مدیریت خدمات (افزودن/حذف)، مشاهده لیست نوبت‌های ثبت شده و مدیریت تقویم کاری.
+📖 معرفی پروژه
 
-## 👥 نقش‌های کاربری (Actors)
-1. **مشتری (Customer):** مشاهده خدمات و رزرو نوبت.
-2. **مدیر سیستم / ادمین (Admin):** مدیریت خدمات و نوبت‌ها.
+این پروژه یک سامانه آنلاین برای مشاهده خدمات سالن زیبایی و رزرو نوبت است. کاربران می‌توانند خدمات و متخصصان سالن را مشاهده کنند، قیمت و مدت‌زمان خدمات را بررسی کنند و نوبت موردنظر خود را ثبت یا لغو کنند.
 
-## 🛠 تکنولوژی‌های پروژه
-- **Frontend:** React.js
-- **Backend:** Node.js + Express
-- **Database:** PostgreSQL (در فاز طراحی)
+🎯 اهداف پروژه
 
-## 📂 مستندات پروژه
-تمامی مستندات و نمودارهای طراحی در پوشه `Docs` قرار دارند:
-- [مستندات معماری و انتخاب تکنولوژی](./Docs/Architecture.md)
-- [طراحی دیتابیس و ERD](./Docs/DatabaseSchema.md)
-- [نیازمندی‌ها و داستان‌های کاربری](./Docs/user-story.md)
-- [فرآیند توسعه و Scrum](./Docs/Scrum-Process.md)
-- [بک‌لاگ محصول و اسپرینت](./Docs/Backlog.md)
+* مشاهده خدمات سالن به همراه قیمت و مدت‌زمان انجام آن‌ها
+* مشاهده متخصصان و زمینه تخصصی هرکدام
+* ثبت‌نام و ورود کاربران
+* رزرو نوبت با انتخاب خدمت، متخصص، تاریخ و ساعت
+* مشاهده نوبت‌های ثبت‌شده و لغو نوبت
 
-**نمودارهای UML:**
-- [نمودار Use Case](./Docs/Diagrams/use-case-diagram.png)
-- [نمودار Class](./Docs/Diagrams/class-diagram.png)
-- [نمودار ERD](./Docs/Diagrams/erd-diagram.png)
+👥 نقش‌های کاربری
 
-## 💻 ساختار کدها
-- **`backend/`**: کدهای سمت سرور (Node.js + Express) با معماری MVC
-- **`frontend/`**: کدهای سمت کاربر (React.js) - *در حال توسعه*
+* Customer: ثبت‌نام، ورود، مشاهده خدمات و متخصصان، رزرو و لغو نوبت
 
-## 🚀 وضعیت پروژه (Status)
-- [x] تشکیل تیم و انتخاب موضوع
-- [x] کشف نیازمندی‌ها و نوشتن User Stories (MoSCoW)
-- [x] طراحی معماری و دیتابیس (UML Diagrams)
-- [x] مدیریت پروژه با Scrum و تعریف Product Backlog
-- [x] **در حال انجام:** پیاده‌سازی Sprint 1 (راه‌اندازی بک‌اند و APIها)
-- [ ] توسعه فرانت‌اند (React)
-- [ ] تست و استقرار نهایی
+قابلیت‌های مدیریتی مانند مدیریت خدمات و تقویم کاری در محدوده توسعه‌های آینده قرار دارند.
 
----
-*این پروژه در چارچوب متدولوژی Agile (Scrum) و با استفاده از GitHub Projects مدیریت می‌شود.*
+🛠 تکنولوژی‌های پروژه
+
+* Frontend: React.js
+* Backend: Node.js و Express.js
+* Database: PostgreSQL
+* Authentication: JWT
+* Password Hashing: bcryptjs
+
+🏗 معماری پروژه
+
+معماری انتخاب‌شده برای پروژه، Layered Monolith است. بخش Backend با تفکیک مسئولیت‌ها در لایه‌های مختلف سازمان‌دهی شده است:
+
+* Config
+* Controllers
+* Middleware
+* Models
+* Routes
+* Services
+* Validators
+
+📂 مستندات پروژه
+
+مستندات طراحی، نیازمندی‌ها، معماری، دیتابیس و برنامه‌ریزی اسپرینت‌ها در پوشه Docs قرار دارند.
+
+* Docs/Design/Architecture.md
+* Docs/Design/Software-Architecture.md
+* Docs/Design/database-schema.md
+* Docs/Design/class-specification.md
+* Docs/Design/Design-Document.md
+* Docs/Design/use-case-specification.md
+* Docs/Requirments/user-stories.md
+* Docs/Requirments/vision.md
+* Docs/Sprints/Backlog.md
+* Docs/Sprints/Scrum-Process.md
+* Docs/Sprints/Sprint-1.md
+* Docs/Sprints/Sprint-2.md
+
+📊 نمودارها
+
+فایل‌های منبع PlantUML و تصاویر نمودارها در پوشه Docs/Diagrams قرار دارند.
+
+* Class Diagram
+* ERD Diagram
+* Use Case Diagram
+* Activity Diagrams
+
+🔌 APIهای اصلی
+
+Method	Endpoint	توضیح
+GET	/api/services	دریافت خدمات
+GET	/api/services/:id	دریافت خدمت بر اساس شناسه
+GET	/api/specialists	دریافت متخصصان
+POST	/api/auth/register	ثبت‌نام
+POST	/api/auth/login	ورود
+POST	/api/appointments	ثبت نوبت
+GET	/api/appointments	مشاهده نوبت‌ها
+PATCH	/api/appointments/:id/cancel	لغو نوبت
+
+💻 ساختار کلی پروژه
+
+* Frontend/: کدهای رابط کاربری با React
+* Backend/: کدهای سمت سرور با Node.js و Express
+* Docs/: مستندات و نمودارهای پروژه
+
+🚀 وضعیت پروژه
+
+* [x]	انتخاب موضوع و تشکیل تیم
+* [x]	تحلیل نیازمندی‌ها و تدوین User Stories
+* [x]	طراحی معماری و دیتابیس
+* [x]	پیاده‌سازی Backend و APIها
+* [x]	پیاده‌سازی Frontend
+* [x]	اتصال به پایگاه داده PostgreSQL
+* [x]	پیاده‌سازی ثبت‌نام و ورود
+* [x]	پیاده‌سازی مشاهده خدمات و متخصصان
+* [x]	پیاده‌سازی رزرو، مشاهده و لغو نوبت
+* [x]	تهیه مستندات فنی پروژه
+* [ ]	تکمیل و بازبینی نهایی نمودارها و مستندات
+
+⸻
+
+این پروژه با رویکرد Agile و چارچوب Scrum توسعه داده شده و کدهای آن در GitHub نگهداری می‌شوند.

@@ -1,41 +1,48 @@
 @startuml
 left to right direction
 
-class Customer {
+class User {
   id: int
-  name: string
+  full_name: string
+  email: string
   phone: string
-  address: string
+  password_hash: string
   register()
   login()
 }
 
-class Appointment {
+class Specialist {
   id: int
-  appointmentDate: date
-  appointmentTime: string
-  status: string
-  bookAppointment()
-  cancelAppointment()
+  full_name: string
+  specialty: string
+  getAllSpecialists()
+  getSpecialistById()
 }
 
 class Service {
   id: int
   name: string
-  price: float
-  duration: int
+  price: numeric
+  duration_minutes: int
+  getAllServices()
+  getServiceById()
 }
 
-class Admin {
+class Appointment {
   id: int
-  username: string
-  manageServices()
-  viewAppointments()
+  user_id: int
+  specialist_id: int
+  service_id: int
+  appointment_date: date
+  appointment_time: time
+  status: string
+  createAppointment()
+  getUserAppointments()
+  cancelAppointment()
 }
 
-Customer "1" -- "0..*" Appointment : books
-Appointment "0..*" -- "1" Service : for
-Admin ..> Service : manages
-Admin ..> Appointment : manages
+User "1" -- "0..*" Appointment : books
+Specialist "1" -- "0..*" Appointment : assigned to
+Service "1" -- "0..*" Appointment : selected for
 
 @enduml

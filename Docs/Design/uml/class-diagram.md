@@ -1,83 +1,67 @@
-# Class Diagram — سیستم سالن زیبایی
+Class Diagram – Beauty Salon Appointment System
 
-## ۱. مقدمه
+۱. مقدمه
 
-این دیاگرام ساختار کلاس‌های اصلی سیستم رزرو نوبت سالن زیبایی را نشان می‌دهد.
+این دیاگرام ساختار موجودیت‌های اصلی سیستم رزرو نوبت سالن زیبایی و ارتباط میان آن‌ها را بر اساس پیاده‌سازی فعلی نشان می‌دهد.
 
-## ۲. کلاس‌ها
+۲. کلاس‌ها (Classes)
 
-### ۲.۱ User (کاربر)
-کلاس پایه برای تمام کاربران سیستم (شامل مشتری، متخصص و مدیر).
+۲.۱ User (کاربر)
 
-| ویژگی | نوع |
-|--------|------|
-| id | int |
-| name | string |
-| phone | string |
-| password_hash | string |
-| role | enum (Customer, Specialist, Admin) |
+اطلاعات کاربران سیستم را نگهداری می‌کند.
 
-### ۲.۲ Customer (مشتری)
-اطلاعات اختصاصی مشتریان.
+Attribute	Type
+id	Integer
+full_name	String
+email	String (Optional)
+phone	String
+password_hash	String
 
-| ویژگی | نوع |
-|--------|------|
-| id | int |
-| user_id | int |
-| address | string |
+۲.۲ Specialist (متخصص)
 
-### ۲.۳ Specialist (متخصص)
-اطلاعات اختصاصی متخصصین سالن.
+اطلاعات متخصصان سالن را نگهداری می‌کند.
 
-| ویژگی | نوع |
-|--------|------|
-| id | int |
-| user_id | int |
-| specialty | string |
-| working_hours_start | time |
-| working_hours_end | time |
+Attribute	Type
+id	Integer
+full_name	String
+specialty	String
 
-### ۲.۴ Service (خدمات)
-خدماتی که در سالن ارائه می‌شود.
+۲.۳ Service (خدمات)
 
-| ویژگی | نوع |
-|--------|------|
-| id | int |
-| title | string |
-| description | string |
-| price | decimal |
-| duration_minutes | int |
+اطلاعات خدمات قابل ارائه در سالن را نگهداری می‌کند.
 
-### ۲.۵ Appointment (نوبت)
-نوبت‌های رزرو شده در سیستم.
+Attribute	Type
+id	Integer
+name	String
+price	Numeric
+duration_minutes	Integer
 
-| ویژگی | نوع |
-|--------|------|
-| id | int |
-| customer_id | int |
-| specialist_id | int |
-| service_id | int |
-| appointment_date | datetime |
-| status | enum (Pending, Confirmed, Cancelled, Completed) |
+۲.۴ Appointment (نوبت)
 
-### ۲.۶ Review (نظرات)
-نظرات و امتیازاتی که مشتریان ثبت می‌کنند.
+اطلاعات نوبت‌های ثبت‌شده را نگهداری می‌کند.
 
-| ویژگی | نوع |
-|--------|------|
-| id | int |
-| customer_id | int |
-| specialist_id | int |
-| rating | int (1 to 5) |
-| comment | string |
-| created_at | datetime |
+Attribute	Type
+id	Integer
+user_id	Integer (Foreign Key)
+specialist_id	Integer (Foreign Key)
+service_id	Integer (Foreign Key)
+appointment_date	Date
+appointment_time	Time
+status	String
 
-## ۳. روابط
+وضعیت‌های مورد استفاده در نسخه فعلی شامل pending و cancelled هستند.
 
-- User 1:1 Customer
-- User 1:1 Specialist
-- Customer 1:N Appointment
-- Specialist 1:N Appointment
-- Service 1:N Appointment
-- Customer 1:N Review
-- Specialist 1:N Review
+۳. روابط (Relationships)
+
+* User 1:N Appointment: هر کاربر می‌تواند چندین نوبت ثبت کند.
+* Specialist 1:N Appointment: هر متخصص می‌تواند در چندین نوبت انتخاب شود.
+* Service 1:N Appointment: هر خدمت می‌تواند در چندین نوبت رزرو شود.
+
+این روابط از طریق کلیدهای خارجی در جدول appointments برقرار می‌شوند.
+
+۴. نکات طراحی
+
+* موجودیت Customer به‌صورت جدول جداگانه وجود ندارد و اطلاعات مشتری در جدول User ذخیره می‌شود.
+* جدول مستقلی برای Review در نسخه فعلی وجود ندارد.
+* اطلاعات ساعات کاری متخصصان در ساختار فعلی پایگاه داده ذخیره نمی‌شود.
+* تاریخ و ساعت نوبت در دو فیلد مجزا نگهداری می‌شوند.

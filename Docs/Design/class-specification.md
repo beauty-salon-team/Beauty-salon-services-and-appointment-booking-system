@@ -1,82 +1,66 @@
-# نمودار کلاس‌ها (Class Diagram Details)
-این دیاگرام ساختار اصلی سیستم سالن زیبایی را نشان می‌دهد.
+Class Diagram Details – Beauty Salon Appointment System
 
-## ۱. کلاس‌ها
+این مستند ساختار کلاس‌ها و ارتباط میان موجودیت‌های اصلی سیستم رزرو نوبت سالن زیبایی را بر اساس پیاده‌سازی فعلی پروژه توضیح می‌دهد.
 
-### ۱.۱ User (کاربر)
-کلاس پایه برای تمام کاربران سیستم.
+۱. کلاس‌ها (Classes)
 
-| ویژگی (Attribute) | نوع (Type) |
-| :--- | :--- |
-| id | int |
-| name | string |
-| phone | string |
-| password_hash | string |
-| role | enum (Customer, Specialist, Admin) |
+۱.۱ User (کاربر)
 
-### ۱.۲ Customer (مشتری)
-اطلاعات اختصاصی مشتریان.
+اطلاعات کاربران ثبت‌نام‌شده در سیستم را نگهداری می‌کند.
 
-| ویژگی (Attribute) | نوع (Type) |
-| :--- | :--- |
-| id | int |
-| user_id | int (FK) |
-| address | string |
+Attribute	Type
+id	Integer
+full_name	String
+email	String (Optional)
+phone	String
+password_hash	String
 
-### ۱.۳ Specialist (متخصص)
-اطلاعات اختصاصی متخصصین سالن.
+۱.۲ Specialist (متخصص)
 
-| ویژگی (Attribute) | نوع (Type) |
-| :--- | :--- |
-| id | int |
-| user_id | int (FK) |
-| specialty | string |
-| working_hours_start | time |
-| working_hours_end | time |
+اطلاعات متخصصان و زمینه تخصصی آن‌ها را نگهداری می‌کند.
 
-### ۱.۴ Service (خدمات)
-خدماتی که در سالن ارائه می‌شود.
+Attribute	Type
+id	Integer
+full_name	String
+specialty	String
 
-| ویژگی (Attribute) | نوع (Type) |
-| :--- | :--- |
-| id | int |
-| title | string |
-| description | string |
-| price | decimal |
-| duration_minutes | int |
+۱.۳ Service (خدمات)
 
-### ۱.۵ Appointment (نوبت)
-نوبت‌های رزرو شده در سیستم.
+اطلاعات خدمات قابل ارائه در سالن را نگهداری می‌کند.
 
-| ویژگی (Attribute) | نوع (Type) |
-| :--- | :--- |
-| id | int |
-| customer_id | int (FK) |
-| specialist_id | int (FK) |
-| service_id | int (FK) |
-| appointment_date | datetime |
-| status | enum (Pending, Confirmed, Cancelled, Completed) |
+Attribute	Type
+id	Integer
+name	String
+price	Numeric
+duration_minutes	Integer
 
-### ۱.۶ Review (نظرات)
-نظرات و امتیازاتی که مشتریان ثبت می‌کنند.
+۱.۴ Appointment (نوبت)
 
-| ویژگی (Attribute) | نوع (Type) |
-| :--- | :--- |
-| id | int |
-| customer_id | int (FK) |
-| specialist_id | int (FK) |
-| rating | int (1 to 5) |
-| comment | string |
-| created_at | datetime |
+اطلاعات نوبت‌های ثبت‌شده توسط کاربران را نگهداری می‌کند.
 
----
+Attribute	Type
+id	Integer
+user_id	Integer (Foreign Key)
+service_id	Integer (Foreign Key)
+specialist_id	Integer (Foreign Key)
+appointment_date	Date
+appointment_time	Time
+status	String
 
-## ۲. روابط (Relationships)
+وضعیت‌های مورد استفاده در پیاده‌سازی فعلی شامل pending و cancelled هستند.
 
-*   **User 1:1 Customer** (هر کاربر مشتری، یک پروفایل مشتری دارد)
-*   **User 1:1 Specialist** (هر کاربر متخصص، یک پروفایل متخصص دارد)
-*   **Customer 1:N Appointment** (هر مشتری می‌تواند چندین نوبت داشته باشد)
-*   **Specialist 1:N Appointment** (هر متخصص می‌تواند چندین نوبت داشته باشد)
-*   **Service 1:N Appointment** (هر خدمت می‌تواند در چندین نوبت رزرو شود)
-*   **Customer 1:N Review** (هر مشتری می‌تواند چندین نظر ثبت کند)
-*   **Specialist 1:N Review** (هر متخصص می‌تواند چندین نظر دریافت کند)
+۲. روابط (Relationships)
+
+* User 1:N Appointment: هر کاربر می‌تواند چندین نوبت ثبت کند.
+* Specialist 1:N Appointment: هر متخصص می‌تواند در چندین نوبت انتخاب شود.
+* Service 1:N Appointment: هر خدمت می‌تواند در چندین نوبت رزرو شود.
+
+ارتباط میان این موجودیت‌ها از طریق کلیدهای خارجی موجود در جدول appointments برقرار می‌شود.
+
+۳. نکات طراحی
+
+* اطلاعات مشتری در جدول users ذخیره می‌شود و کلاس جداگانه‌ای به نام Customer در ساختار فعلی دیتابیس وجود ندارد.
+* اطلاعات متخصصان در جدول specialists نگهداری می‌شود.
+* در نسخه فعلی، جدول مستقلی برای ثبت نظرات و امتیازدهی (Review) وجود ندارد.
+* اطلاعات تاریخ و ساعت نوبت در دو فیلد جداگانه ذخیره می‌شوند.
+* ساختار این مستند بر اساس جداول و فیلدهای پیاده‌سازی‌شده در PostgreSQL تنظیم شده است.

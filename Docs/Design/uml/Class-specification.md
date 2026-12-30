@@ -1,49 +1,42 @@
-# Class Specification — سیستم سالن زیبایی
+Class Specification — سیستم سالن زیبایی ELEGANCE
 
-## User (کاربر)
-| بخش | توضیح |
-|------|-------|
-| مسئولیت | مدیریت اطلاعات پایه تمام کاربران سیستم (مشتری، متخصص، ادمین) |
-| ویژگی‌ها | id, name, phone, password_hash, role |
-| متدها | login(), logout(), changePassword() |
-| روابط | User 1:1 Customer, User 1:1 Specialist |
+User (کاربر)
 
-## Customer (مشتری)
-| بخش | توضیح |
-|------|-------|
-| مسئولیت | مدیریت اطلاعات اختصاصی مشتریان |
-| ویژگی‌ها | id, user_id, address |
-| متدها | bookAppointment(), cancelAppointment(), viewAppointments() |
-| روابط | Customer 1:N Appointment, Customer 1:N Review |
+بخش	توضیح
+مسئولیت	نگهداری اطلاعات کاربران سیستم و مدیریت اطلاعات ورود
+ویژگی‌ها	id, full_name, email (اختیاری), phone, password_hash
+متدها	register(), login()
+روابط	User 1:N Appointment
 
-## Specialist (متخصص)
-| بخش | توضیح |
-|------|-------|
-| مسئولیت | مدیریت اطلاعات و برنامه کاری متخصصین |
-| ویژگی‌ها | id, user_id, specialty, working_hours_start, working_hours_end |
-| متدها | viewSchedule(), updateAvailability() |
-| روابط | Specialist 1:N Appointment, Specialist 1:N Review |
+Specialist (متخصص)
 
-## Service (خدمات)
-| بخش | توضیح |
-|------|-------|
-| مسئولیت | مدیریت خدمات ارائه شده در سالن |
-| ویژگی‌ها | id, title, description, price, duration_minutes |
-| متدها | getDetails(), updatePrice() |
-| روابط | Service 1:N Appointment |
+بخش	توضیح
+مسئولیت	نگهداری اطلاعات متخصصان و حوزه تخصصی آن‌ها
+ویژگی‌ها	id, full_name, specialty
+متدها	getAllSpecialists(), getSpecialistById()
+روابط	Specialist 1:N Appointment
 
-## Appointment (نوبت)
-| بخش | توضیح |
-|------|-------|
-| مسئولیت | مدیریت فرآیند رزرو، لغو و وضعیت نوبت‌ها |
-| ویژگی‌ها | id, customer_id, specialist_id, service_id, appointment_date, status |
-| متدها | confirm(), cancel(), complete(), reschedule() |
-| روابط | Customer 1:N Appointment, Specialist 1:N Appointment, Service 1:N Appointment |
+Service (خدمات)
 
-## Review (نظرات)
-| بخش | توضیح |
-|------|-------|
-| مسئولیت | مدیریت نظرات و امتیازات ثبت شده توسط مشتریان |
-| ویژگی‌ها | id, customer_id, specialist_id, rating, comment, created_at |
-| متدها | submitReview(), calculateAverageRating() |
-| روابط | Customer 1:N Review, Specialist 1:N Review |
+بخش	توضیح
+مسئولیت	نگهداری اطلاعات خدمات قابل ارائه در سالن
+ویژگی‌ها	id, name, price, duration_minutes
+متدها	getAllServices(), getServiceById()
+روابط	Service 1:N Appointment
+
+Appointment (نوبت)
+
+بخش	توضیح
+مسئولیت	مدیریت ثبت، مشاهده و لغو نوبت‌ها
+ویژگی‌ها	id, user_id, specialist_id, service_id, appointment_date, appointment_time, status
+متدها	createAppointment(), getUserAppointments(), cancelAppointment()
+روابط	User 1:N Appointment, Specialist 1:N Appointment, Service 1:N Appointment
+
+توضیحات تکمیلی
+
+* اطلاعات مشتری در کلاس User نگهداری می‌شود و کلاس جداگانه‌ای به نام Customer وجود ندارد.
+* ایمیل کاربر اختیاری است و ورود می‌تواند با شماره تلفن یا ایمیل انجام شود.
+* در نسخه فعلی، وضعیت‌های نوبت شامل pending و cancelled هستند.
+* کلاس یا جدول مستقلی برای Review در نسخه فعلی پیاده‌سازی نشده است.
+* اطلاعات ساعات کاری متخصصان نیز در ساختار فعلی پایگاه داده وجود ندارد.
+* تاریخ و ساعت نوبت در دو ویژگی جداگانه ذخیره می‌شوند.
